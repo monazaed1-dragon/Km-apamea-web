@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>
+/* يضبط اللغة والاتجاه فوراً من التخزين المحلي قبل أي رسم للصفحة
+   لمنع وميض الاتجاه (FOUC) عند اختيار المستخدم للعربية سابقاً */
+(function(){
+  try{
+    var savedLang = localStorage.getItem('km-lang');
+    var lang = (savedLang === 'ar') ? 'ar' : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    /* تحميل خطوط Google فقط للغة النشطة بدل تحميل 4 عائلات و17 وزناً دفعة واحدة */
+    var FONT_URLS = {
+      en:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap',
+      ar:'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Aref+Ruqaa:wght@400;700&display=swap'
+    };
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = FONT_URLS[lang];
+    link.setAttribute('data-lang-fonts', lang);
+    document.head.appendChild(link);
+  }catch(e){}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KM Company — Premium Web &amp; Mobile Development</title>
+<meta name="description" content="KM Company crafts premium websites, dashboards and web applications with a luxury design standard and modern engineering — led by Khaled Moussa.">
+<meta name="keywords" content="web development, KM Company, Khaled Moussa, website design, UI UX, admin dashboards, custom web applications, Morocco developer">
+<link rel="canonical" href="https://kmcompany.netlify.app/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5FBFA">
+<link rel="icon" href="favicon.png" type="image/png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="KM Company — Premium Web & Mobile Development">
+<meta property="og:description" content="Luxury-grade websites, dashboards and web applications engineered by KM Company.">
+<meta property="og:image" content="https://kmcompany.netlify.app/logo.png">
+<meta property="og:url" content="https://kmcompany.netlify.app/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KM Company — Premium Web & Mobile Development">
+<meta name="twitter:description" content="Luxury-grade websites, dashboards and web applications engineered by KM Company.">
+<meta name="twitter:image" content="https://kmcompany.netlify.app/logo.png">
+
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KM Company",
+  "founder": "Khaled Moussa",
+  "url": "https://kmcompany.netlify.app/",
+  "logo": "https://kmcompany.netlify.app/logo.png",
+  "telephone": "+212609296158",
+  "sameAs": []
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- خطوط Google تُحمَّل الآن ديناميكياً حسب اللغة النشطة عبر السكريبت أعلاه وعبر ensureFontsLoaded() عند تبديل اللغة -->
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-diamond"></div>
+    <div class="loader-diamond d2"></div>
+    <img src="assets/images/km-logo-loader.png" alt="" class="loader-logo" onerror="this.style.display='none'">
+  </div>
+</div>
+
+<div class="bg-static"></div>
+<div class="bg-mesh"></div>
+<canvas id="bg-canvas"></canvas>
+<canvas id="bg-3d"></canvas>
+
+<div id="km-story-services" aria-hidden="true"></div>
+
+<div id="km-logo-badge" aria-hidden="true">
+  <img src="km-badge.png" alt="" loading="lazy">
+</div>
+
+<a href="https://wa.me/212609296158" target="_blank" rel="noopener" id="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A9 9 0 0 0 4 17.9L3 22l4.2-1.1A9 9 0 1 0 17.6 6.3ZM12 20.4a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8.7.7-2.7-.2-.3a7.4 7.4 0 1 1 6.4 3.5Zm4-5.5c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2 1 2.4.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1Z"/></svg>
+</a>
+
+<button id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<header id="site-header">
+  <div class="container nav-wrap">
+    <a href="#hero" class="brand">
+      <img src="logo.png" alt="KM Company logo" width="120" height="38" onerror="this.style.display='none'">
+      <span class="brand-text"><b>KM</b> Company</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#tech" data-i18n="nav_tech">Technologies</a>
+      <a href="#process" data-i18n="nav_process">Process</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="lang-en" class="active" onclick="setLang('en')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg>
+          EN
+        </button>
+        <button id="lang-ar" onclick="setLang('ar')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg>
+          AR
+        </button>
+      </div>
+      <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Start a Project</a>
+      <button class="burger" id="burger-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about" data-i18n="nav_about">About</a>
+  <a href="#services" data-i18n="nav_services">Services</a>
+  <a href="#tech" data-i18n="nav_tech">Technologies</a>
+  <a href="#process" data-i18n="nav_process">Process</a>
+  <a href="#projects" data-i18n="nav_projects">Projects</a>
+  <a href="#contact" data-i18n="nav_contact">Contact</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-diamond-frame"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Web &amp; Mobile Development Studio</div>
+      <h1 data-i18n="hero_h1">Engineering <em>Digital Excellence</em>, Crafted Like Fine Architecture</h1>
+      <p class="lead" data-i18n="hero_lead">KM Company designs and builds premium websites, dashboards and web applications for brands who refuse to look ordinary.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Request a Quote</a>
+        <a href="#projects" class="btn btn-outline" data-i18n="hero_cta2">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glass-frame">
+        <div class="glass-corner tl"></div>
+        <div class="glass-corner br"></div>
+        <div class="glass-frame-inner">
+          <video id="hero-video" muted loop playsinline poster="office.jpg" onerror="this.style.display='none'">
+            <source src="hero-video.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-i18n="hero_scroll">Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="trust-strip">
+  <div class="container">
+    <p class="trust-label" data-i18n="trust_label">Trusted by ambitious brands</p>
+    <div class="trust-badges">
+      <span>Aurora Retail</span>
+      <span>Nord Analytics</span>
+      <span>Studio Vale</span>
+      <span>Clinique Or</span>
+      <span>Terra Fields</span>
+      <span>Marbre Group</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="reveal-up">
+      <div class="about-visual">
+        <img src="team.jpg" alt="Khaled Moussa at work" data-i18n-alt="alt_team" loading="lazy" onerror="this.style.opacity=0">
+        <div class="frame-mark"></div>
+      </div>
+      <div class="about-stats-mini">
+        <div><strong>60+</strong><span data-i18n="about_stat1">Projects Shipped</span></div>
+        <div><strong>5+</strong><span data-i18n="about_stat2">Years of Craft</span></div>
+      </div>
+    </div>
+    <div class="about-copy reveal-up">
+      <div class="tag" data-i18n="about_tag">About Us</div>
+      <h2 data-i18n="about_h2">A studio built on precision, not templates</h2>
+      <p data-i18n="about_p1">KM Company is led by Khaled Moussa, a mobile &amp; web developer devoted to building interfaces that feel considered in every pixel. Every engagement starts with a real conversation about the brand, not a theme picker.</p>
+      <p data-i18n="about_p2">We work across the full stack — from interface design to backend architecture — so a project never loses its intention between design and code. The result is software that looks premium and performs like it too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="services_tag">Our Services</div>
+      <h2 data-i18n="services_h2">Everything a serious digital presence requires</h2>
+      <p data-i18n="services_p">From a single landing page to a full custom platform, each service is delivered to the same premium standard.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="services-grid reveal-up" id="services-grid">
+      <!-- محتوى ثابت أولي لمحركات البحث؛ يستبدله renderDynamic() بمحتوى اللغة الحالية عند التحميل -->
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg></div><h3>Website Development</h3><p>Full custom websites built from scratch, tuned for speed and clarity.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><h3>Landing Pages</h3><p>High-converting single pages engineered around one clear goal.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="7" x2="8" y2="7"/><line x1="12" y1="7" x2="12" y2="7"/><line x1="16" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="16" y1="12" x2="16" y2="12"/></svg></div><h3>Business Websites</h3><p>Multi-page corporate sites that establish trust at first glance.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><h3>Portfolio Websites</h3><p>Showcase sites that let creative work speak for itself.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><h3>Admin Dashboards</h3><p>Data-dense interfaces designed to stay usable at scale.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>UI/UX Design</h3><p>Interface systems grounded in research, not guesswork.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h3>Website Maintenance</h3><p>Ongoing updates, monitoring and support after launch.</p></div>
+      <div class="service-card"><div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/></svg></div><h3>Custom Web Applications</h3><p>Bespoke platforms built around your exact workflow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section id="tech">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="tech_tag">Technologies We Use</div>
+      <h2 data-i18n="tech_h2">A modern, reliable engineering stack</h2>
+    </div>
+    <div class="tech-grid reveal-up" id="tech-grid">
+      <div class="tech-card"><div class="t-icon">HT</div><h4>HTML5</h4><p>Semantic markup</p></div>
+      <div class="tech-card"><div class="t-icon">CS</div><h4>CSS3</h4><p>Modern styling</p></div>
+      <div class="tech-card"><div class="t-icon">Ja</div><h4>JavaScript</h4><p>Interactive logic</p></div>
+      <div class="tech-card"><div class="t-icon">Ty</div><h4>TypeScript</h4><p>Type safety</p></div>
+      <div class="tech-card"><div class="t-icon">Re</div><h4>React</h4><p>Component UI</p></div>
+      <div class="tech-card"><div class="t-icon">Ne</div><h4>Next.js</h4><p>Full-stack framework</p></div>
+      <div class="tech-card"><div class="t-icon">No</div><h4>Node.js</h4><p>Server runtime</p></div>
+      <div class="tech-card"><div class="t-icon">PH</div><h4>PHP</h4><p>Server scripting</p></div>
+      <div class="tech-card"><div class="t-icon">La</div><h4>Laravel</h4><p>PHP framework</p></div>
+      <div class="tech-card"><div class="t-icon">My</div><h4>MySQL</h4><p>Relational data</p></div>
+      <div class="tech-card"><div class="t-icon">Mo</div><h4>MongoDB</h4><p>Document data</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="why_tag">Why Choose Us</div>
+      <h2 data-i18n="why_h2">Quality that shows before you ask</h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="why-grid reveal-up" id="why-grid">
+      <div class="why-card"><span class="num">01</span><div><h3>Modern Design</h3><p>Interfaces that feel current, not recycled.</p></div></div>
+      <div class="why-card"><span class="num">02</span><div><h3>Fast Performance</h3><p>Optimized loading on every device.</p></div></div>
+      <div class="why-card"><span class="num">03</span><div><h3>Strong Security</h3><p>Best practices baked in from the start.</p></div></div>
+      <div class="why-card"><span class="num">04</span><div><h3>SEO Optimization</h3><p>Structured to be found, not just built.</p></div></div>
+      <div class="why-card"><span class="num">05</span><div><h3>Responsive Design</h3><p>Flawless across phone, tablet and desktop.</p></div></div>
+      <div class="why-card"><span class="num">06</span><div><h3>Clean Code</h3><p>Readable, documented, maintainable.</p></div></div>
+      <div class="why-card"><span class="num">07</span><div><h3>Scalable Architecture</h3><p>Built to grow with your business.</p></div></div>
+      <div class="why-card"><span class="num">08</span><div><h3>Technical Support</h3><p>We stay reachable after delivery.</p></div></div>
+      <div class="why-card"><span class="num">09</span><div><h3>Reliable Delivery</h3><p>Clear timelines, honestly kept.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="process_tag">Development Process</div>
+      <h2 data-i18n="process_h2">A clear path from idea to launch</h2>
+    </div>
+    <div class="timeline reveal-up">
+      <div class="timeline-track" id="timeline-track">
+        <div class="t-step"><div class="t-dot"></div><h4>Discovery</h4><p>Understanding your goals and audience.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>Planning</h4><p>Mapping structure, content and scope.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>UI/UX Design</h4><p>Designing the full visual experience.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>Development</h4><p>Building with clean, modern code.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>Testing</h4><p>Checking every device and edge case.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>Deployment</h4><p>Launching to production, live and stable.</p></div>
+        <div class="t-step"><div class="t-dot"></div><h4>Support</h4><p>Staying on hand after launch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="projects_tag">Featured Projects</div>
+      <h2 data-i18n="projects_h2">Selected work we're proud to show</h2>
+    </div>
+    <div class="projects-grid reveal-up" id="projects-grid">
+      <div class="project-card"><div class="project-media"><img src="project1.jpg" alt="Aurora Retail" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Business Website</span><h3>Aurora Retail</h3><p>A retail brand site built for conversion and clarity.</p><a href="#" class="project-link">View Project →</a></div></div>
+      <div class="project-card"><div class="project-media"><img src="project2.jpg" alt="Nord Analytics" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Admin Dashboard</span><h3>Nord Analytics</h3><p>A data dashboard handling thousands of live records.</p><a href="#" class="project-link">View Project →</a></div></div>
+      <div class="project-card"><div class="project-media"><img src="project3.jpg" alt="Studio Vale" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Portfolio</span><h3>Studio Vale</h3><p>A creative portfolio with an immersive scroll narrative.</p><a href="#" class="project-link">View Project →</a></div></div>
+      <div class="project-card"><div class="project-media"><img src="project4.jpg" alt="Clinique Or" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Landing Page</span><h3>Clinique Or</h3><p>A luxury clinic landing page focused on bookings.</p><a href="#" class="project-link">View Project →</a></div></div>
+      <div class="project-card"><div class="project-media"><img src="project5.jpg" alt="Terra Fields" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Web Application</span><h3>Terra Fields</h3><p>A custom tool for agricultural field monitoring.</p><a href="#" class="project-link">View Project →</a></div></div>
+      <div class="project-card"><div class="project-media"><img src="project6.jpg" alt="Marbre Group" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(150deg,#123f41,#0B3B3E)'; this.remove()"></div><div class="project-body"><span class="project-cat">Corporate Website</span><h3>Marbre Group</h3><p>A multi-page site for an international materials group.</p><a href="#" class="project-link">View Project →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats-band">
+  <div class="container">
+    <div class="stats-grid reveal-up" id="stats-grid">
+      <div class="stat-item"><div class="stat-num" data-count="60" data-suffix="+">60+</div><div class="stat-label">Projects Completed</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="45" data-suffix="+">45+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="5" data-suffix="+">5+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="24" data-suffix="/7">24/7</div><div class="stat-label">Support Availability</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head center reveal-up">
+      <div class="tag" data-i18n="contact_tag">Contact</div>
+      <h2 data-i18n="contact_h2">Let's build something premium together</h2>
+      <p data-i18n="contact_p">Reach out through any channel below — we typically respond within a few hours.</p>
+    </div>
+    <div class="contact-grid reveal-up" id="contact-grid">
+      <div class="contact-card"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.3Z"/></svg></div><h3>Phone</h3><p>+212 609 296 158</p><a href="tel:+212609296158" target="_self" rel="noopener" class="btn btn-outline">Call Now</a></div>
+      <div class="contact-card"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 8.7 8.7 0 0 1-3.9-.9L3 21l1.9-5.2a8.4 8.4 0 0 1-1.2-4.3A8.4 8.4 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5z"/></svg></div><h3>WhatsApp</h3><p>Chat instantly with our team</p><a href="https://wa.me/212609296158" target="_blank" rel="noopener" class="btn btn-outline">Message Us</a></div>
+      <div class="contact-card"><div class="c-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></div><h3>Email</h3><p>contact@kmcompany.dev</p><a href="mailto:contact@kmcompany.dev" target="_self" rel="noopener" class="btn btn-outline">Send Email</a></div>
+    </div>
+
+    <div class="location-box reveal-up" id="location">
+      <div>
+        <h3 data-i18n="location_h3">Find Us on the Map</h3>
+        <p data-i18n="location_p">Prefer to see it visually? Open our location directly in Google Maps.</p>
+      </div>
+      <a href="https://maps.app.goo.gl/E4e3WMxDrQbNZhncA?g_st=ac" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="location_cta">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="KM Company" width="112" height="36" onerror="this.style.display='none'">
+        <p data-i18n="footer_desc">KM Company designs and builds premium digital experiences — websites, dashboards and web applications engineered with care.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_nav">Navigation</h4>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_contact">Contact</h4>
+        <a href="tel:+212609296158">+212 609 296 158</a>
+        <a href="https://wa.me/212609296158" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://maps.app.goo.gl/E4e3WMxDrQbNZhncA?g_st=ac" target="_blank" rel="noopener" data-i18n="footer_location">Google Maps</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> KM Company. <span data-i18n="footer_rights">All rights reserved.</span></p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="LinkedIn" aria-disabled="true" title="Coming soon" onclick="return false;" style="opacity:.35;cursor:default;"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="10" x2="8" y2="17"/><line x1="8" y1="7" x2="8" y2="7"/><line x1="12" y1="17" x2="12" y2="10"/><path d="M12 13c0-2 3-3 4-1v5"/></svg></a>
+        <!-- TODO: استبدلي href الحقيقي لحساب LinkedIn الخاص بالشركة عند توفره، ثم أزيلي aria-disabled وonclick وstyle -->
+        <a href="https://wa.me/212609296158" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.1A8 8 0 1 1 9 18.7z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Three.js يُحمَّل الآن بشكل مؤجل من داخل السكريبت أدناه بدل تحميله هنا مباشرة -->
+<script src="js/translations.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/three-scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
